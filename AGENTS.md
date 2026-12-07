@@ -10,8 +10,10 @@ metadata. `package.json` exposes `./skills` to Pi.
 - Keep root guidance about repository maintenance, not the workflows taught by
   individual skills. Do not copy every skill's rules here or into `README.md`.
 - Keep each skill self-contained: relative Markdown links must resolve within
-  its directory. Do not vendor third-party skills; preserve license and
-  attribution files for adapted material.
+  its directory. Do not vendor third-party skills that the Skills CLI can
+  install from upstream; preserve license and attribution files for adapted
+  material. `opencode-skills/` holds skills that need OpenCode-only features;
+  it is outside the Pi package and the README inventory.
 - Keep `README.md`'s concise skill inventory synchronized with directory names.
   Use the Agent Skills specification linked there for package semantics.
 

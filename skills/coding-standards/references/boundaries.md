@@ -33,7 +33,7 @@ Name modules after the behavior they own (`host.ts`, `cookie-domain.ts`), rather
 
 Inspect **services as well as helpers** for repeated small behavior. Trace each occurrence's inputs, failure behavior, effect order, and trust assumptions before consolidating it. Move an equivalent pure rule into its narrowest owning module; when the repeated behavior coordinates dependencies or effects, put it behind the cohesive service that owns that operation. Keep distinct policies visible at their call sites even when they share a mechanism.
 
-Apply the deletion test to an extraction: if removing the new module would spread meaningful behavior back across callers, it earns its interface; if it only forwards calls, leave the code with its owner. A folder move clarifies ownership but does not by itself justify another service or export. Verify the affected behavior through the owning service interfaces and callers after moving code.
+Apply the deletion test to an extraction: if removing the new module would spread meaningful behavior back across callers, it earns its interface; if it only forwards calls, leave the code with its owner. A folder move clarifies ownership but does not by itself justify another service or export. Verify the affected behavior through the owning service interfaces and callers after moving code. [Module design](module-design.md) covers interface depth, seam placement, and how each dependency category is tested.
 
 ## Services and composition
 

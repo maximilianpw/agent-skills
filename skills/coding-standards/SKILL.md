@@ -1,6 +1,6 @@
 ---
 name: coding-standards
-description: Engineering standards for implementing, refactoring, or reviewing non-trivial code. Covers types, boundaries, errors, file layout, comments, and tests, with conditional TypeScript, Effect/Alchemy, React/TanStack/Vite, and NestJS guidance. Use before adding type escapes or moving code.
+description: Engineering standards for designing, implementing, refactoring, or reviewing non-trivial code. Covers module interfaces and seams, state modeling, types, boundaries, errors, file layout, comments, and tests, with conditional TypeScript, Effect/Alchemy, React/TanStack/Vite, and NestJS guidance. Use before designing a module or API, adding type escapes, or moving code.
 license: See ATTRIBUTION.md
 ---
 
@@ -14,7 +14,7 @@ Working agreements, engineering judgment, permissions, stack defaults, and execu
 
 Inspect the affected package, installed versions, compiler/lint configuration, nearby code, and tests. Trace the changed operation from input through state, failures, side effects, and caller-visible results. Identify which runtime and module own each concern before adding an abstraction.
 
-Define the caller-facing input, output, failures, and dependencies first. Reuse an existing owner when it fits.
+Define the caller-facing input, output, failures, and dependencies first, starting from real call sites. Reuse an existing owner when it fits.
 
 ## Read only the matching references
 
@@ -22,6 +22,8 @@ Load each matching reference once. Follow its conditional links only when their 
 
 ### Shared concerns
 
+- [Module design](references/module-design.md): designing or auditing a module, API, or package interface; adding a seam, port, adapter, or wrapper; deepening shallow modules; or choosing how a dependency is tested.
+- [State and updates](references/state-and-updates.md): adding stored fields or state shapes, writing update or mutation APIs, placing decision logic, or adding flags and parameters.
 - [File layout and naming](references/file-layout.md): writing or substantially changing code, naming files, or organizing test support.
 - [Safe restructures](references/restructuring.md): moving, renaming, or merging files.
 - [Comments and documentation](references/comments-and-docs.md): adding or changing comments, docstrings, or docs.

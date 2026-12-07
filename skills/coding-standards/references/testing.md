@@ -31,6 +31,8 @@ Test data should satisfy the same public contracts as production data. Prefer bu
 
 Do not export private helpers solely for direct tests. If behavior cannot be tested without reaching through the public surface, reconsider whether the module boundary is hiding too much or the test is asserting implementation detail.
 
+When modules merge into a deeper one, replace their tests rather than layering new ones on top: test the new interface, then delete the absorbed parts' unit tests once their behavior is covered. See [Module design](module-design.md#test-at-the-interface).
+
 ## Completion check
 
 - Every changed caller-visible path has proportionate evidence.

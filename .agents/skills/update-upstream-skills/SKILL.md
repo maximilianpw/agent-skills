@@ -58,11 +58,23 @@ When adding another upstream-derived skill, add one complete manifest entry with
 4. Re-run the checker. It must exit `0`. A remaining tree change, attribution mismatch, or exact-file mismatch means the update is incomplete.
 5. Run `git diff --check` and inspect the complete diff. Keep `.scratch/` out of the commit.
 
+## Website upstreams
+
+Some adapted skills are published only on a website, with no repository or modification date. `upstream-sites.json` records a SHA-256 of each published `SKILL.md` as last reviewed. Run:
+
+```bash
+python3 .agents/skills/update-upstream-skills/scripts/check_sites.py
+```
+
+Exit codes match the commit checker. `REVIEW` means the published text changed or disappeared; `NEW` means the site added a skill that is neither tracked nor listed in `ignored`. Each writes the published text under `.scratch/upstream-sites/`.
+
+Compare `latest.md` with the entry's `local` file and its `ATTRIBUTION.md`, then port or dismiss each change as above. For a `NEW` skill, adapt it as a new skill with an attribution entry, or add its name to `ignored` with the reason in the commit message. Once every change has a disposition, run the checker with `--record` to store the new hashes, then update the date in the attribution file. A second run must exit `0`.
+
 ## Report
 
 For each tracked skill, report:
 
-- previous pin and reviewed upstream commit;
+- previous pin and reviewed upstream commit, or the changed and new website skills;
 - upstream changes ported, exact-copied, or dismissed;
 - local files changed;
 - license changes;

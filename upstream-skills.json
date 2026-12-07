@@ -132,6 +132,52 @@
         "home/.agents/skills/write-discoverable-code/LICENSE"
       ],
       "exactFiles": []
+    },
+    {
+      "localSkill": "explainer-motion",
+      "attribution": "skills/explainer-motion/ATTRIBUTION.md",
+      "repository": "https://github.com/kitlangton/psychopomp.git",
+      "ref": "main",
+      "pinnedCommit": "a32d347d5bf5d901cc66c738ed126b62411072bb",
+      "upstreamPaths": [
+        ".agents/skills/explainer-motion"
+      ],
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "exactFiles": [
+        {
+          "upstream": ".agents/skills/explainer-motion/TECHNIQUES.md",
+          "local": "skills/explainer-motion/TECHNIQUES.md"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/explainer-motion/LICENSE"
+        }
+      ]
+    },
+    {
+      "localSkill": "psychopomp",
+      "attribution": "skills/psychopomp/ATTRIBUTION.md",
+      "repository": "https://github.com/kitlangton/psychopomp.git",
+      "ref": "main",
+      "pinnedCommit": "a32d347d5bf5d901cc66c738ed126b62411072bb",
+      "upstreamPaths": [
+        ".agents/skills/psychopomp"
+      ],
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "exactFiles": [
+        {
+          "upstream": ".agents/skills/psychopomp/STORY.md",
+          "local": "skills/psychopomp/STORY.md"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/psychopomp/LICENSE"
+        }
+      ]
     }
   ]
 }
