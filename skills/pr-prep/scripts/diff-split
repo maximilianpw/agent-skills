@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Splits the committed diff of HEAD against its merge base with <base> into
+# source, test, and other (lockfiles, snapshots, generated code) line counts.
+set -euo pipefail
+
+usage() {
+  echo "usage: diff-split [--test-regex REGEX] [--other-regex REGEX] <base> [-- <pathspec>...]"
+}
+
+test_regex='(^|/)([Tt]ests?|__tests__|__mocks__|e2e|testdata|[^/]+\.Tests)/|[._-](test|spec|cy)\.[A-Za-z0-9]+$|(^|/)(test_[^/]+|conftest)\.py$|(^|/)tests\.rs$|Tests?\.(java|kt|cs|swift|php)$'
+other_regex='(^|/)(package-lock\.json|npm-shrinkwrap\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|Cargo\.lock|go\.sum|poetry\.lock|uv\.lock|Gemfile\.lock|composer\.lock|flake\.lock)$|(^|/)__snapshots__/|\.snap$|\.pb\.go$|\.generated\.|(^|/)generated/'
+base=''
+pathspec=()
+
+while (($#)); do
+  case "$1" in
+    --test-regex | --other-regex)
+      (($# >= 2)) || { usage >&2; exit 2; }
+      if [[ "$1" == --test-regex ]]; then test_regex="$2"; else other_regex="$2"; fi
+      shift 2
+      ;;
+    -h | --help) usage; exit 0 ;;
+    --) shift; pathspec=("$@"); break ;;
+    -*) usage >&2; exit 2 ;;
+    *)
+      [[ -z "$base" ]] || { usage >&2; exit 2; }
+      base="$1"
+      shift
+      ;;
+  esac
+done
+
+[[ -n "$base" ]] || { usage >&2; exit 2; }
+
+if ! merge_base="$(git merge-base "$base" HEAD 2>/dev/null)"; then
+  echo "diff-split: cannot resolve a merge base between $base and HEAD (wrong ref, not a repository, or shallow clone)" >&2
+  exit 1
+fi
+
+if [[ -n "$(git status --porcelain)" ]]; then
+  echo "diff-split: uncommitted changes not counted: $(git status --porcelain | wc -l | tr -d ' ') paths" >&2
+fi
+
+# Tab-split keeps rename paths such as "src/{a => b}/x.ts" whole; ENVIRON keeps regex escapes intact.
+git -c core.quotePath=false diff --numstat "$merge_base" HEAD -- ${pathspec[@]+"${pathspec[@]}"} |
+  TEST_REGEX="$test_regex" OTHER_REGEX="$other_regex" awk -F '\t' '
+  function new_path(p,  inner) {
+    if (match(p, /\{[^{}]* => [^{}]*\}/)) {
+      inner = substr(p, RSTART + 1, RLENGTH - 2)
+      sub(/^.* => /, "", inner)
+      p = substr(p, 1, RSTART - 1) inner substr(p, RSTART + RLENGTH)
+      gsub(/\/\//, "/", p)
+    } else sub(/^.* => /, "", p)
+    return p
+  }
+  $1 == "-" { binary++; next }
+  {
+    path = new_path($3)
+    if (path ~ ENVIRON["OTHER_REGEX"]) kind = "other"
+    else if (path ~ ENVIRON["TEST_REGEX"]) kind = "test"
+    else kind = "source"
+    added[kind] += $1
+    removed[kind] += $2
+    files[kind]++
+  }
+  END {
+    printf "%-7s %6s %8s %8s %8s\n", "kind", "files", "added", "removed", "net"
+    split("source test other", kinds, " ")
+    for (i = 1; i <= 3; i++) {
+      k = kinds[i]
+      printf "%-7s %6d %8d %8d %+8d\n", k, files[k], added[k], removed[k], added[k] - removed[k]
+    }
+    if (binary) printf "binary files skipped: %d\n", binary
+  }
+'

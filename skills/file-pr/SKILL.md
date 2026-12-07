@@ -6,8 +6,8 @@ license: MIT (see LICENSE and ATTRIBUTION.md)
 
 # File PR
 
-1. Inspect status and the complete diff against the actual target base. Preserve unrelated work and check for an existing PR for this branch before creating another.
-2. Follow repository title conventions and PR templates. Lead with the user's problem and the benefit of the change, then briefly explain the solution. Keep required template sections; avoid an implementation inventory or unsupported performance claims.
+1. Inspect status and the complete diff against the actual target base. Preserve unrelated work and check for an existing PR for this branch before creating another. Shape the diff with the `pr-prep` skill first unless it already has been.
+2. Follow repository title conventions and PR templates. Lead with the user's problem and the benefit of the change, then briefly explain the solution. Keep required template sections and any `pr-prep` review block intact; avoid an implementation inventory or unsupported performance claims.
 3. Include verification actually performed and concrete limitations. Distinguish observed results from expectations.
 4. End with the verified model and harness that made the change, including contributing implementation subagents when applicable. If identity is unavailable, name the harness without guessing.
 5. Check the entire title, body, quotes, and attachments for secrets and private details.

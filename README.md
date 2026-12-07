@@ -37,6 +37,7 @@ npx skills update --global
 - `leaving-pr-comments` — attribute agent-authored GitHub replies and verify their publication.
 - `model-routing` — select models for workflows, subagents, and independent reviews.
 - `modernize` — reassess an old PR's intent and relevance before rebasing it.
+- `pr-prep` — shape a change into small, single-concern, evidence-led PRs a skeptical reviewer can approve quickly.
 - `project-verification` — create or maintain a project-local harness and feature map that prove behavior on the real user surface.
 - `psychopomp` — make, check, and render programmatic videos with the Psychopomp Rust engine.
 - `remote-development` — operate remote development machines through the Fleet CLI.
@@ -52,7 +53,7 @@ Pi can also load this repository directly as a package because `package.json` ex
 
 `cua-helium` expects Helium and the `computer` MCP server, which nix-config declares for every agent harness. `model-routing` expects CLIProxyAPI and its documented `pi-config` fallback. `remote-development` expects the personal Fleet CLI and generated Fleet configuration. `psychopomp` expects a Psychopomp checkout with Rust, a GPU, and FFmpeg, plus an ElevenLabs key for narration; it loads `explainer-motion`. `cloudflare-composition-root` and `write-discoverable-code` use `coding-standards` for shared coding rules; install it alongside either skill. Working agreements and execution permissions belong to the consuming agent's global/repository policy, not this package. These integrations are deliberate prerequisites, not bundled services.
 
-The adapted tstack PR skills use authenticated `gh`; `babysit-pr` also needs Python 3 on macOS/Linux and a cancellable command runner. Install `leaving-pr-comments` alongside `file-pr`, `modernize`, or `babysit-pr`; `takeover` uses all four. `simplify` uses `swarm` in OpenCode and native subagents elsewhere; `decisions` and `catch-up` refer to each other. `council` depends on `model-routing` and a harness capable of read-only delegates on the selected models. The council roster is maintained in `model-routing`, not hardcoded in the workflow. Upstream `full-send`, `full-stop`, and `sol-loop` are intentionally excluded.
+The adapted tstack PR skills use authenticated `gh`; `babysit-pr` also needs Python 3 on macOS/Linux and a cancellable command runner. Install `leaving-pr-comments` alongside `file-pr`, `modernize`, or `babysit-pr`; `takeover` uses all four. `pr-prep` hands publishing to `file-pr`; install them together. `simplify` uses `swarm` in OpenCode and native subagents elsewhere; `decisions` and `catch-up` refer to each other. `council` depends on `model-routing` and a harness capable of read-only delegates on the selected models. The council roster is maintained in `model-routing`, not hardcoded in the workflow. Upstream `full-send`, `full-stop`, and `sol-loop` are intentionally excluded.
 
 ## Development
 
