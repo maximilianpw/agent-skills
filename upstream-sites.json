@@ -25,6 +25,11 @@
           "reviewedSha256": "70e93d1b0ed75ee3d1b00701b311cb272b551ce2b069582540f5407ad55d1d2e"
         },
         {
+          "name": "pr-brief",
+          "local": "skills/pr-brief/SKILL.md",
+          "reviewedSha256": "866eb70743a1b072ee07a809f07c847aaf4c25ede77f7f5d98ab59fd3739fdc8"
+        },
+        {
           "name": "simplify",
           "local": "skills/simplify/SKILL.md",
           "reviewedSha256": "61c4d63e56a2b0c8436596e5e19e8d3df29209325e77cde5166c9e038ac7e6da"
