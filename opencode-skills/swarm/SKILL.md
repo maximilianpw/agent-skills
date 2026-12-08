@@ -7,6 +7,16 @@ description: Run a multi-stage Code Mode agent() and llm() swarm with an optiona
 
 Spend cheap parallel compute for breadth across **disjoint** angles, then one strong lossless pass for truth. Run the pipeline inside a single Code Mode `execute` script using `agent()` and `llm()` (see `codemode-agents`) so intermediate worker dumps stay on disk instead of bloating the main session.
 
+## Models
+
+Pass `model` on every `agent()` and `llm()` call; omitted, it inherits the session model and every worker runs on the strong one. The `model-routing` skill owns the roster; at the time of writing:
+
+- **Scouts, workers, and cheap spikes:** GPT-6.1 Sol (`cliproxyapi/gpt-6.1-sol`); `#low` for mechanical `llm()` steps such as turning scout notes into tracks.
+- **Stage 2 synthesis:** Opus (`claude-agent/opus`).
+- **Stage 3 spikes that write real code:** Fable (`claude-agent/claude-fable-5-2[1m]`) or GPT-6.2 Astra (`cliproxyapi/gpt-6.2-astra`).
+
+Confirm ids with `tools.opencode.models` when one fails to resolve.
+
 ## Pipeline (Stage 0 and Stage 3 are optional; **never skip Stage 2**)
 
 1. **Stage 0 — Optional pre-scout (walking in cold):** When you don't yet know what the real tracks are, run 3–5 quick `agent()` scouts on a fast, cheap model (`agent: "explore"`) to map the terrain, then call `llm({ schema })` to produce the concrete list of disjoint tracks for Stage 1.
