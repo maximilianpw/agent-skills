@@ -37,8 +37,8 @@ npx skills update --global
 - `leaving-pr-comments` — attribute agent-authored GitHub replies and verify their publication.
 - `model-routing` — select models for workflows, subagents, and independent reviews.
 - `modernize` — reassess an old PR's intent and relevance before rebasing it.
-- `pr-prep` — shape a change into small, single-concern, evidence-led PRs a skeptical reviewer can approve quickly.
 - `pr-brief` — present one PR or branch on a single screen: verdict, size, change map, confidence, and risk.
+- `pr-prep` — shape a change into small, single-concern, evidence-led PRs a skeptical reviewer can approve quickly.
 - `project-verification` — create or maintain a project-local harness and feature map that prove behavior on the real user surface.
 - `psychopomp` — make, check, and render programmatic videos with the Psychopomp Rust engine.
 - `simplify` — delete unnecessary concepts, state, indirection, and work without dropping features.
